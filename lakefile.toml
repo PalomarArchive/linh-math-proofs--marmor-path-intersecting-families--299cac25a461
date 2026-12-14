@@ -1,6 +1,6 @@
-name = "marmor_path_intersecting_families"
-keywords = ["math"]
-defaultTargets = ["Statement", "Proof"]
+name = "proof_ws"
+version = "0.1.0"
+defaultTargets = ["Defs", "Hypermetric", "Moments", "PositiveDefinite", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -10,12 +10,28 @@ relaxedAutoImplicit = false
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.33.1"
+rev = "v4.35.0"
 
 [[lean_lib]]
-name = "Statement"
-roots = ["MarmorPathFamilies.Statement"]
+name = "Defs"
+roots = ["Defs"]
 
 [[lean_lib]]
-name = "Proof"
-roots = ["MarmorPathFamilies.Proof"]
+name = "Hypermetric"
+roots = ["Hypermetric"]
+
+[[lean_lib]]
+name = "Moments"
+roots = ["Moments"]
+
+[[lean_lib]]
+name = "PositiveDefinite"
+roots = ["PositiveDefinite"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]

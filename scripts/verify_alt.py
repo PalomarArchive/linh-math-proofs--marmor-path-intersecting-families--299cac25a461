@@ -5,11 +5,11 @@ Independently checks:
 1. Definition & Toy-Anchor Equivalence against Marmor (Israel J. Math. 270, 2025 / arXiv:2210.11858v2):
    - Definition 1.5(1)-(3): k-uniform, (l1, l2)-intersecting ordered family A_1..A_n on [n].
    - Printed family eq. (1) on p. 10: ({1,2},{3,4},{1,5},{2,3},{1,4}) has (n,k,l1,l2)=(5,2,0,1).
-   - Uniqueness at n=5 (Sibling S1, formalized in notes/lane4_SiblingS1_Full.lean): all 240 labeled
+   - Uniqueness at n=5: all 240 labeled
      extremal families with l1 != l2 at n=5 form a single free S_5-orbit of size 120 at (5,2,0,1)
      plus its 120 set-complements at (5,3,1,2), closed under order reversal via swap(1,3).
 2. Raw exhaustive set-system check for n = 3, 4, 6, 7 (fixing A_0 = {0..k-1}): 0 families with l1 != l2.
-3. Exact rational & integer verification of EVERY step of PROOF.md and Proof.lean across n = 6..100:
+3. Exact rational & integer verification of key parameter bounds and rational tridiagonal identities across n = 6..100:
    - Step 1 bounds (two_l1_le, two_l2_le, extremal_param_bounds, no_exceptional_four_201):
      1 <= a, 2*a <= n, 2*(a - d) <= n, -a <= d, 2*d <= a.
    - Step 2 antisymmetric cubic Rayleigh vector v_cubic(t) = (t+1)(n-t)(n-1-2t):
@@ -82,7 +82,7 @@ def check_proof_identities(n_max=100):
     checked_regime1 = 0
     checked_regime2 = 0
     for n in range(6, n_max + 1):
-        # Step 2: Verify v_cubic polynomial formulas from Proof.lean / PROOF.md
+        # Step 2: Verify v_cubic polynomial formulas for the antisymmetric cubic test vector
         V = [(t + 1) * (n - t) * (n - 1 - 2 * t) for t in range(n)]
         assert sum(V) == 0
         P = n * (n - 1) * (n + 1) * (n + 2) * (n + 3)

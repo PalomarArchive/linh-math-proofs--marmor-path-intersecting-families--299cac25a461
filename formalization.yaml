@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Extremal Uniform (ℓ₁, ℓ₂)-Intersecting Families Have ℓ₁ = ℓ₂ Unless n = 5"
+  description: "Marmor proved that a k-uniform family (A₁, …, Aₘ) of distinct subsets of an n-element set in which consecutive members meet in ℓ₁ points and all other pairs meet in ℓ₂ points has m ≤ n. Extremal families (m = n) with ℓ₁ = ℓ₂ are exactly the symmetric designs, and on 5 points there is a sporadic extremal family with (k, ℓ₁, ℓ₂) = (2, 0, 1). Marmor asked (Question 5.1) whether an extremal family with ℓ₁ ≠ ℓ₂ exists for some n ≠ 5. We show that none does: for every n ≥ 3 with n ≠ 5, every extremal k-uniform (ℓ₁, ℓ₂)-intersecting family has ℓ₁ = ℓ₂. The proof uses the first two moments of the point-incidence sums f_w(x) = Σ_i : x ∈ A_i w_i. Put a = k − ℓ₂ and d = ℓ₁ − ℓ₂. When 2|d| > a, integrality of f_w on three explicit test vectors forces n = 5. When 2|d| ≤ a, the tridiagonal path form is positive definite, and two Cauchy–Schwarz estimates trap the integer k² − nℓ₂ strictly between two consecutive integers. The main theorem is formalized in Lean and checked independently using only the standard axioms."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05B05"]
+
+sources:
+  - title: "Extremal Uniform (ℓ₁, ℓ₂)-Intersecting Families Have ℓ₁ = ℓ₂ Unless n = 5"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/marmor-path-intersecting-families"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/marmor-path-intersecting-families/blob/main/RESEARCH_NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "Tight lower bound for pattern avoidance and symmetric functions"
+    authors:
+      - "Avichai Marmor"
+    id: "arxiv:2210.11858"
+    type: "paper"
+    location: "https://arxiv.org/abs/2210.11858"
+    relationship: "background"
+    note: "Israel Journal of Mathematics 270 (2025), 337–356 (doi:10.1007/s11856-025-2783-5; arXiv:2210.11858v2). Section 5.1, Question 5.1 asks: is there a uniform (ℓ₁, ℓ₂)-intersecting [extremal, m = n] family with ℓ₁ ≠ ℓ₂ and n ≠ 5? Answered negatively for every n ≥ 3 with n ≠ 5 (for n ≤ 2 no index pair has |i − j| ≥ 2, so ℓ₂ is unconstrained and the question is vacuous)."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Proves MarmorQ51.main_target with MarmorQ51.answer = false, i.e. ¬ MarmorQ51.ExceptionalFamilyExists: there are no natural numbers n, k, l₁, l₂ and no A : Fin n → Finset (Fin n) with 3 ≤ n, n ≠ 5, l₁ ≠ l₂, A injective, every A i of cardinality k, and PathIntersecting A l₁ l₂ (for all i ≠ j, |A i ∩ A j| = l₁ if i + 1 = j or j + 1 = i, and l₂ otherwise). Independently verified via math-check using only the standard Lean axioms (propext, Classical.choice, Quot.sound)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "The language models Gemini 4 Neon and Claude Opus 5.5 did the heavy lifting on the proof, simplification, formalization, and prose. The archived Lean proof of MarmorQ51.main_target was independently verified via math-check using only standard axioms (propext, Classical.choice, Quot.sound). An independent Python script (verify_alt.py) checks the definitions against Marmor's printed n = 5 family, exhaustively confirms that no exceptional family exists for n = 3, 4, 6, 7, and checks in exact rational arithmetic, for all n ≤ 100, the trapping of k² − nℓ₂ strictly between consecutive integers in the positive-definite range."
+
+fidelity:
+  divergences: "Two transparent differences between the Lean formalization and the Research Note: (1) the ground set is modeled as Fin n and the family as A : Fin n → Finset (Fin n), 0-indexed, whereas Theorem 1 is stated for an arbitrary n-element set X with 1-based indices A₁, …, Aₙ (equivalent by relabeling points, and shifting indices by one does not change |i − j|); (2) Proposition 3 is formalized as no_exceptional_large_ratio, which derives False directly from 2|d| > a and n ≠ 5 (with a = k − ℓ₂ and d = ℓ₁ − ℓ₂ as integers) rather than stating the conclusion a = 1, d = −1, n = 5, and the bound (4.3) is formalized in cleared-denominator form n·N ≤ n·θ − 2d over ℤ."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "MarmorQ51"
+  statements:
+    - source: "Extremal Uniform (ℓ₁, ℓ₂)-Intersecting Families Have ℓ₁ = ℓ₂ Unless n = 5"
+      lean: "MarmorQ51.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."

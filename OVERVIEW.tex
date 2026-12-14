@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,
+  pdftitle={Overview: Extremal Uniform (l1, l2)-Intersecting Families Have l1 = l2 Unless n = 5},
+  pdfauthor={Linh V. H. Le}]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Extremal Uniform $(\ell_1,\ell_2)$-Intersecting Families Have $\ell_1 = \ell_2$ Unless $n = 5$}\\[4pt]
+{\large Overview}\qquad Linh V. H. Le \ (Unaffiliated, USA)
+\end{center}
+
+\textbf{Result.} Call an ordered family $(A_1,\dots,A_m)$ of pairwise distinct $k$-subsets of an $n$-set $(\ell_1,\ell_2)$-intersecting if neighbours in the order share $\ell_1$ points and all other pairs share $\ell_2$ points. Marmor (Israel J.\ Math.\ 270 (2025), arXiv:2210.11858, Theorem~1.7) proved that $m \le n$ always holds, extending Bose's uniform Fisher inequality. In his Question~5.1 he asked whether an extremal family ($m = n$) with $\ell_1 \ne \ell_2$ exists on some $n \ne 5$ points; his computer search found none for $n \le 16$. \emph{Answer: no.} For every $n \ge 3$ with $n \ne 5$, an extremal family must have $\ell_1 = \ell_2$, so it is a symmetric design. The family $\{1,2\},\{3,4\},\{1,5\},\{2,3\},\{1,4\}$ with $(k,\ell_1,\ell_2) = (2,0,1)$ really is sporadic.
+
+\textbf{Barrier.} Rank arguments for the Gram matrix $G = \ell_2 J + aI + d\,\mathrm{Adj}(P_n)$, where $a = k - \ell_2$ and $d = \ell_1 - \ell_2$, give the bound $m \le n$ but tell us nothing about which parameters occur at equality. For symmetric designs, equality is pinned down by the regularity identity $k^2 - n\lambda = k - \lambda$. Here the two end sets of the path break that regularity, and a search can never cover every $n$.
+
+\textbf{Mechanism.} Everything comes from two moments of the point-incidence sums $f_w(x) = \sum_{i:\,x \in A_i} w_i$:
+\[
+  \boxed{\ \sum_{x} f_w(x) = k\,S(w), \qquad \sum_{x} f_w(x)^2 = a\sum_i w_i^2 + 2d\sum_i w_i w_{i+1} + \ell_2\,S(w)^2\ }
+\]
+where $S(w) = \sum_i w_i$. The analysis splits at the threshold $2|d| = a$.
+\begin{itemize}\itemsep2pt
+\item[\textbf{(i)}] $2|d| > a$ (possibly indefinite). On integer weights $f_w$ takes integer values, so $\sum_x (f_w - c)(f_w - c - 1) \ge 0$. This is a hypermetric inequality in the sense of Deza and Kelly. Evaluating it on three explicit integer weight vectors forces $a = 1$, $d = -1$ and $n = 5$, which are exactly the parameters of the sporadic family.
+\item[\textbf{(ii)}] $2|d| \le a$ (positive definite, by a sum-of-squares identity). Here $w \mapsto f_w$ is invertible. Cauchy--Schwarz at the all-ones weight and at the dual weight with $f_{w^*} \equiv 1$ traps the integer $N = k^2 - n\ell_2$, with $\theta = a + 2d$, in $[\theta - \tfrac{4d}{n+1}, \theta - \tfrac{2d}{n}] \subset (\theta - 1, \theta)$ when $d > 0$, or in $(\theta, \theta + \tfrac{2|d|}{n}] \subset (\theta, \theta + 1)$ when $d < 0$. Since $2a \le n$, we have $4d < n + 1$ and $2|d| < n$, so $N$ lies strictly between consecutive integers, which is impossible.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[x=4.2cm,y=1cm,font=\small]
+  \draw[thick,->] (-0.15,0) -- (2.15,0);
+  \foreach \x/\l in {0/{$\theta-1$},1/{$\theta$},2/{$\theta+1$}} {\draw (\x,0.12) -- (\x,-0.12) node[below] {\l};}
+  \draw[very thick,blue] (0.55,0) -- (0.85,0);
+  \fill[blue] (0.55,0) circle (1.6pt);
+  \fill[blue] (0.85,0) circle (1.6pt);
+  \node[blue,above] at (0.70,0.15) {$d>0$: $N \in [\theta - \tfrac{4d}{n+1},\ \theta - \tfrac{2d}{n}]$};
+  \draw[very thick,red!70!black] (1.0,0) -- (1.25,0);
+  \fill[white,draw=red!70!black] (1.0,0) circle (1.6pt);
+  \fill[red!70!black] (1.25,0) circle (1.6pt);
+  \node[red!70!black,below] at (1.22,-0.45) {$d<0$: $N \in (\theta,\ \theta + \tfrac{2|d|}{n}]$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Trust boundary.} The proof is short and done entirely by hand: two moment identities, one integrality lemma, and Cauchy--Schwarz, with no case enumeration or small-$n$ computation. The full statement, for all $n \ge 3$ with $n \ne 5$ and all $k,\ell_1,\ell_2$, is formalized in Lean and checked independently using only the standard axioms. The archive is at \url{https://doi.org/10.5281/zenodo.24878121}.
+
+\end{document}
